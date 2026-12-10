@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Donut Agents</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<style>
+body { overflow: auto; }
+.wel { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 0; padding: 40px 24px; text-align: center; background: radial-gradient(120% 80% at 50% 0%, var(--paper) 0%, transparent 60%), var(--bg); }
+.wel img { width: 76px; height: 76px; animation: land 1s var(--ease) both; }
+.wel h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 600; letter-spacing: -.038em; line-height: 1.05; margin: 30px 0 12px; animation: up .8s .15s var(--ease) both; }
+.wel p { color: var(--ink2); font-size: 18px; max-width: 44ch; animation: up .8s .25s var(--ease) both; }
+.steps3 { display: grid; gap: 10px; margin-top: 38px; width: min(480px, 90vw); text-align: left; animation: up .8s .35s var(--ease) both; }
+.steps3 div { display: flex; align-items: center; gap: 14px; background: var(--paper); border-radius: 20px; padding: 16px 20px; box-shadow: var(--sh1); font-size: 16px; }
+.steps3 i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--acc); color: var(--on-acc); display: grid; place-items: center; font: 600 13px var(--font); }
+kbd { font: 600 15px var(--mono); background: var(--tint); padding: 3px 9px; border-radius: 8px; color: var(--acc); }
+@keyframes land { from { opacity: 0; transform: translateY(-30px) rotate(-90deg) scale(.6); } }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } }
+</style>
+</head>
+<body>
+<main class="wel">
+  <img src="/icon.svg" alt="">
+  <h1 data-fr="C'est installé.">It's installed.</h1>
+  <p data-fr="Donut Agents vit maintenant dans Claude Code. Tu peux fermer cette page.">Donut Agents now lives in Claude Code. You can close this page.</p>
+  <div class="steps3">
+    <div><i>1</i><span data-fr="Ouvre Claude Code, dans le dossier de ton choix.">Open Claude Code, in any folder you like.</span></div>
+    <div><i>2</i><span data-fr="Tape /donut et dis ce que tu veux construire.">Type <kbd>/donut</kbd> and say what you want to build.</span></div>
+    <div><i>3</i><span data-fr="L'app s'ouvre ici. Ton équipe se met au travail.">The app opens here. Your team gets to work.</span></div>
+  </div>
+</main>
+<script type="module" src="/js/welcome.js"></script>
+</body>
+</html>

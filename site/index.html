@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Donut Agents. A team of Claude agents you can watch work.</title>
+<meta name="description" content="Donut Agents turns one Claude Code conversation into a team of agents, with an app to follow and steer them. Free and open source.">
+<meta property="og:title" content="Donut Agents">
+<meta property="og:description" content="A team of Claude agents you can watch work. Free and open source.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Donut Agents"><img src="/icon.svg" alt="" width="30" height="30"></a>
+  <nav>
+    <a href="#how" data-fr="Comment ça marche">How it works</a>
+    <a href="https://github.com/Mun-repo/DonutAgents" data-fr="Code source">Source</a>
+    <a class="pill" href="#get" data-fr="Installer">Install</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-fr="Une équipe d'agents. Sous tes yeux.">A team of agents. In plain sight.</h1>
+    <p class="lead" data-fr="Tape /donut dans Claude Code. Dis ce que tu veux construire. Une équipe se forme, se répartit le travail, et tu la regardes faire.">Type /donut in Claude Code. Say what you want to build. A team forms, splits the work, and you watch it happen.</p>
+    <div class="cta" id="get">
+      <a class="btn" id="dl" href="https://github.com/Mun-repo/DonutAgents/releases/latest/download/DonutAgents-Setup.exe"><span data-fr="Télécharger pour Windows">Download for Windows</span></a>
+      <button class="cmd" id="copy" type="button" aria-label="Copy the install command"><code id="line">irm https://raw.githubusercontent.com/Mun-repo/DonutAgents/main/scripts/install.ps1 | iex</code><span id="copied" data-fr="Copier">Copy</span></button>
+    </div>
+    <p class="fine" data-fr="Gratuit et open source. Fonctionne avec ton abonnement Claude, sur ton ordinateur.">Free and open source. Runs on your Claude plan, on your own computer.</p>
+  </section>
+
+  <section class="floor" aria-label="A team at work">
+    <div class="scene" id="scene"></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2 data-fr="Trois gestes, pas plus.">Three moves, no more.</h2>
+    <div class="cols">
+      <article><h3 data-fr="Tu décris">You describe</h3><p data-fr="Une phrase suffit. Claude te pose les questions qui comptent, autant ou aussi peu que tu veux.">One sentence is enough. Claude asks the questions that matter, as many or as few as you want.</p></article>
+      <article><h3 data-fr="L'équipe se forme">The team forms</h3><p data-fr="Des agents choisis pour ton projet, chacun avec un métier, un poste et un savoir-faire que tu peux lire et corriger.">Agents picked for your project, each with one job, one desk, and skills you can read and edit.</p></article>
+      <article><h3 data-fr="Tu suis et tu décides">You follow and decide</h3><p data-fr="Chaque livraison arrive sur ton bureau. Tu ouvres, tu valides ou tu demandes de refaire.">Every delivery lands on your desk. Open it, approve it, or send it back.</p></article>
+    </div>
+  </section>
+
+  <section class="facts">
+    <article><b data-fr="Pour tout projet">For any project</b><p data-fr="Une app, une marque, un livre, un jeu, une étude. L'équipe change avec le sujet.">An app, a brand, a book, a game, a study. The team changes with the subject.</p></article>
+    <article><b data-fr="Tu vois les jetons">You see the tokens</b><p data-fr="Consommation par agent, en direct. Un curseur règle la puissance, de sobre à sans limite.">Usage per agent, live. One slider sets the power, from frugal to unlimited.</p></article>
+    <article><b data-fr="Tout s'ouvre dans l'app">Everything opens in the app</b><p data-fr="Documents, images, vidéos, tableaux, code. Un lecteur pour chaque livraison.">Documents, images, video, tables, code. A reader for every delivery.</p></article>
+    <article><b data-fr="Toujours à jour">Always current</b><p data-fr="L'app se met à jour seule depuis GitHub, après vérification de l'empreinte du fichier.">The app updates itself from GitHub, after checking the file's checksum.</p></article>
+  </section>
+
+  <section class="end">
+    <h2 data-fr="Prêt en une minute.">Ready in a minute.</h2>
+    <a class="btn" href="#get" data-fr="Installer Donut Agents">Install Donut Agents</a>
+  </section>
+</main>
+
+<footer>
+  <span>Donut Agents · MIT</span>
+  <a href="https://github.com/Mun-repo/DonutAgents">GitHub</a>
+  <a href="https://github.com/Mun-repo/DonutAgents#readme" data-fr="Documentation">Docs</a>
+</footer>
+<script type="module" src="/site.js"></script>
+</body>
+</html>

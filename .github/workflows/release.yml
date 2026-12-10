@@ -1,0 +1,37 @@
+name: Release
+
+# Push a tag like v0.2.0: the app is built for every system and published with its checksums.
+# The app updates itself from the latest release, so a tag is all it takes to ship.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go vet ./...
+      - name: Build
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          mkdir dist
+          for t in windows/amd64 windows/arm64 darwin/amd64 darwin/arm64 linux/amd64 linux/arm64; do
+            os="${t%/*}"; arch="${t#*/}"; out="dist/donut-$os-$arch"
+            [ "$os" = windows ] && out="$out.exe"
+            GOOS="$os" GOARCH="$arch" go build -trimpath -ldflags "-s -w -X main.version=$v" -o "$out" .
+          done
+          cp dist/donut-windows-amd64.exe dist/DonutAgents-Setup.exe
+          (cd dist && sha256sum donut-* DonutAgents-Setup.exe > checksums.txt)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "Donut Agents ${GITHUB_REF_NAME#v}" --generate-notes
