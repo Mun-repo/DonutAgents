@@ -2,7 +2,7 @@
 import { $, $$, el, esc, S, P, t, act, agent, cat, colorOf, who, activity, fileURL, prefs } from './core.js';
 import { person, chair, desk, machine, parcel, icon, kindIcon } from './art.js';
 
-const SW = 252, SH = 196, PAD = 34, HEAD = 78, GAP = 44, ROW = 1760;
+const SW = 252, SH = 196, PAD = 34, HEAD = 78, GAP = 44;
 const PALETTE = ['#BE0348', '#E8590C', '#E0A100', '#2F9E44', '#0C8599', '#1C7ED6', '#6741D9', '#C2255C', '#8D6E63', '#5C6B7A'];
 let sig = '', sim = {}, home = {}, zones = {}, bounds = { w: 1, h: 1 }, view = { x: 0, y: 0, k: 1 }, landed = null, selected = null, hooks = {}, tray = { x: 0, y: 0 };
 
@@ -11,16 +11,22 @@ export const select = id => { selected = id; paint(); links(); };
 export const posOf = id => sim[id];
 
 function layout() {
-  const p = P(), rows = [[]]; let x = 0;
+  const p = P(), list = [];
   const cats = p.categories.filter(c => p.agents.some(a => a.category === c.id));
   for (const c of cats) {
-    const as = p.agents.filter(a => a.category === c.id), n = as.length, cols = n <= 3 ? n : Math.min(4, Math.ceil(n / 2)), r = Math.ceil(n / cols);
-    const z = { c, as, cols, w: Math.max(cols * SW + PAD * 2, 330), h: r * SH + HEAD + PAD };
-    if (x && x + z.w > ROW) { rows.push([]); x = 0; }
-    rows.at(-1).push(z); x += z.w + GAP;
+    const as = p.agents.filter(a => a.category === c.id), n = as.length, cols = n <= 4 ? n : Math.min(6, Math.ceil(n / 2)), r = Math.ceil(n / cols);
+    list.push({ c, as, cols, w: Math.max(cols * SW + PAD * 2, 330), h: r * SH + HEAD + PAD });
   }
-  rows.at(-1).push({ tray: true, w: 420, h: SH + HEAD + PAD });
-  const widths = rows.map(r => r.reduce((s, z) => s + z.w, 0) + GAP * (r.length - 1)), W = Math.max(...widths);
+  list.push({ tray: true, w: 420, h: SH + HEAD + PAD });
+  // rows are filled up to a width; the width kept is the one whose map has the shape of the screen (16:9 or wider)
+  const pack = limit => { const rows = [[]]; let x = 0;
+    for (const z of list) { if (x && x + z.w > limit) { rows.push([]); x = 0; } rows.at(-1).push(z); x += z.w + GAP; }
+    const widths = rows.map(r => r.reduce((s, z) => s + z.w, 0) + GAP * (r.length - 1));
+    return { rows, widths, W: Math.max(...widths), H: rows.reduce((s, r) => s + Math.max(...r.map(z => z.h)) + GAP, -GAP) }; };
+  const want = Math.min(Math.max(16 / 9, innerWidth / Math.max(innerHeight - 190, 200)), 2.6), all = list.reduce((s, z) => s + z.w + GAP, 0);
+  let best = null;
+  for (let limit = Math.max(...list.map(z => z.w)); limit <= all + 80; limit += 80) { const t = pack(limit), d = Math.abs(Math.log(t.W / t.H / want)); if (!best || d < best.d - 1e-9) best = { ...t, d }; }
+  const { rows, widths, W } = best;
   let y = 0; zones = {}; home = {};
   rows.forEach((r, i) => {
     let zx = (W - widths[i]) / 2; const h = Math.max(...r.map(z => z.h));

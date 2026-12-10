@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- The floor takes the shape of the screen: areas spread sideways (16:9 or wider) instead of stacking, so the whole team fits without moving around.
+
 ## 0.1.1
 
 - `donut import <folder>`: brings a project made with El Donut Agents (its `.eldonut` folder) into Donut Agents. Team with its full instructions, tasks, reports, images, charts, simulated opinions, decisions, journal and roadmap. The old folder is left as it is, and running the import again only adds what is new.
