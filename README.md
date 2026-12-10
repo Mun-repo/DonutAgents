@@ -1,7 +1,7 @@
 <p align="center"><img src="web/icon.svg" width="84" alt="Donut Agents"></p>
 <h1 align="center">Donut Agents</h1>
 <p align="center">A team of Claude agents you can watch work.<br>One command in Claude Code, one app in your browser.</p>
-<p align="center"><a href="#install">Install</a> · <a href="#how-it-works">How it works</a> · <a href="docs/commands.md">Commands</a> · <a href="docs/design.md">Design</a> · <a href="#français">Français</a></p>
+<p align="center"><a href="https://donut-agents.vercel.app">Website</a> · <a href="#install">Install</a> · <a href="#how-it-works">How it works</a> · <a href="docs/commands.md">Commands</a> · <a href="docs/design.md">Design</a> · <a href="#français">Français</a></p>
 
 ---
 
