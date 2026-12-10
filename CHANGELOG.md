@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Each desk, with the agent standing next to it, sits in the middle of its place: nothing sticks out of an area any more. A short last row and a short block in a tall area are centred too.
+- Liquid glass: bars, sheets, menus and areas are clear glass with a light edge, over a softly coloured background.
+- Rounded rectangles replace pills on buttons, chips and bars. The logo in the corner stands alone, with nothing around it.
+
 ## 0.1.2
 
 - The floor takes the shape of the screen: areas spread sideways (16:9 or wider) instead of stacking, so the whole team fits without moving around.

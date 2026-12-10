@@ -309,3 +309,41 @@ body.ro .composer, body.ro .zadd, body.ro .askc .field, body.ro .ctl, body.ro .a
 
 @media (max-width: 1180px) { .phase { position: static; transform: none; flex: 1; max-width: none; min-width: 0; } .stats { margin-left: 0; } .stat:nth-child(n+2) { display: none; } .proj b { max-width: 130px; } }
 @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .split .or { display: none; } .sizes { grid-template-columns: 1fr; } .size { padding: 18px; } .dots { height: 50px; } .proj, .stats { display: none; } .sheet { top: 70px; width: auto; left: 10px; right: 10px; } .ws:has(.sheet.on) .dock { left: 50%; } .dock { width: calc(100vw - 20px); } .zoomer { display: none; } .two { grid-template-columns: 1fr; } .flist { width: 64px; } .flist b, .flist em { display: none !important; } .skills { grid-template-columns: 1fr; } .urow { grid-template-columns: auto 1fr 56px; } .urow .ub, .urow .up { display: none; } .pop { left: 10px !important; right: 10px !important; width: auto !important; } }
+
+/* ------------------------------------------------------------ liquid glass
+   Surfaces are clear glass: they blur and brighten what is behind, with a light edge on top and a soft one below.
+   Controls are rounded rectangles; round shapes are kept for dots, faces and sliders only. */
+:root {
+  --glass: rgba(255, 255, 255, .46); --glass2: rgba(255, 255, 255, .68);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(74, 18, 38, .05);
+  --blur: blur(30px) saturate(1.9);
+}
+[data-theme=dark] {
+  --glass: rgba(255, 255, 255, .07); --glass2: rgba(46, 34, 38, .72);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .09), inset 0 -1px 0 rgba(0, 0, 0, .3);
+}
+body { background: radial-gradient(900px 620px at 12% -8%, color-mix(in srgb, var(--acc) 13%, transparent), transparent 70%), radial-gradient(1000px 700px at 104% 108%, color-mix(in srgb, #E8590C 11%, transparent), transparent 70%), radial-gradient(700px 520px at 78% 4%, color-mix(in srgb, #6741D9 7%, transparent), transparent 70%), var(--bg); }
+
+.proj, .phase, .stats, .tools2, .zoomer, .composer, .said, .sheet, .pop, .mbox, .askc, .field, .pane, .power, .browser, .size, .hire {
+  background: linear-gradient(180deg, var(--glass2), var(--glass)); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--sh1), var(--edge); }
+.sheet, .pop, .mbox, .askc, .composer, .field.xl { box-shadow: var(--sh2), var(--edge); }
+.sheet, .mbox, .pop { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 82%, transparent), color-mix(in srgb, var(--paper) 66%, transparent)); }
+.phase:hover { box-shadow: var(--sh2), var(--edge); }
+.zone { border-radius: 28px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, var(--glass2)), color-mix(in srgb, var(--c) 5%, var(--glass))); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 1.5px color-mix(in srgb, var(--c) 18%, transparent), 0 10px 40px color-mix(in srgb, var(--c) 7%, transparent); }
+[data-theme=dark] .zone { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1.5px color-mix(in srgb, var(--c) 26%, transparent); }
+.zone.tray { background: none; box-shadow: none; }
+.card, .trow, .addrow, .chip, .seg button.on { box-shadow: var(--sh1), var(--edge); }
+
+/* the mark: the logo alone, nothing around it */
+.mark { width: 40px; height: 48px; border-radius: 12px; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; } .mark .logo { width: 30px; height: 30px; }
+
+/* rounded rectangles instead of pills */
+.proj, .phase, .stats, .tools2 { border-radius: 16px; } .stat { border-radius: 11px; }
+.btn { border-radius: 13px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 16px color-mix(in srgb, var(--acc) 24%, transparent); } .btn.big { border-radius: 16px; } .btn.sm { border-radius: 10px; }
+.btn.ghost { background: var(--glass); box-shadow: var(--edge), inset 0 0 0 1px var(--line); }
+.go { border-radius: 13px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 16px color-mix(in srgb, var(--acc) 26%, transparent); } .field .go { border-radius: 11px; } .field.xl { border-radius: 22px; } .field.xl .go { border-radius: 14px; }
+.ib, .zoomer button, .trow .x, .su-back { border-radius: 11px; } .zadd { border-radius: 9px; } .zoomer { border-radius: 15px; }
+.badge, .vd, .pkn { border-radius: 7px; } .chip, .chipc, .pairs button, .recent a, .nf input { border-radius: 11px; }
+.tag b { border-radius: 8px; } #toast { border-radius: 13px; } .swatches { border-radius: 14px; }
+.composer { border-radius: 20px; } .towho { border-radius: 12px; } .said { border-radius: 16px; } .askc { border-radius: 22px; }
+.sheet, .mbox { border-radius: 24px; } .pop { border-radius: 20px; } .pane, .power, .size { border-radius: 26px; } .browser { border-radius: 22px; }

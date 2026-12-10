@@ -31,11 +31,12 @@ function layout() {
   rows.forEach((r, i) => {
     let zx = (W - widths[i]) / 2; const h = Math.max(...r.map(z => z.h));
     for (const z of r) {
-      z.x = zx; z.y = y; z.h = h; zx += z.w + GAP;
+      z.x = zx; z.y = y; const dy = (h - z.h) / 2; z.h = h; zx += z.w + GAP;
       if (z.tray) { tray = z; continue; }
       zones[z.c.id] = z;
       const inner = z.w - PAD * 2, sw = inner / z.cols;
-      z.as.forEach((a, j) => { home[a.id] = { x: z.x + PAD + (j % z.cols) * sw + sw / 2 - 38, y: z.y + HEAD + Math.floor(j / z.cols) * SH + 118 }; });
+      const n = z.as.length, full = Math.floor(n / z.cols) * z.cols; // a short last row sits in the middle, and so does a short block in a tall area
+      z.as.forEach((a, j) => { const lone = j >= full ? (z.cols - (n - full)) * sw / 2 : 0; home[a.id] = { x: z.x + PAD + lone + (j % z.cols) * sw + sw / 2 - 12, y: z.y + dy + HEAD + Math.floor(j / z.cols) * SH + 118 }; });
     }
     y += h + GAP;
   });
