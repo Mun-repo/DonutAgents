@@ -8,6 +8,7 @@ You rarely type these yourself: `/donut` runs `donut open`, and Claude and the a
 |---|---|
 | `donut open [idea] [--lang fr\|en] [--new 1]` | Opens the app for the current folder, creating a project if there is none |
 | `donut status` | Prints what the team is doing |
+| `donut import <folder> [--lang fr]` | Brings a project made with El Donut Agents into Donut Agents: reads `<folder>/.eldonut` and writes `<folder>/.donut` next to it. The old folder is never changed; reports and images are shown from where they are. Run it again to add what is new. `--agents <dir>` says where the old agent files are (default: `~/.claude/agents`) |
 | `donut usage` | Prints tokens per agent |
 | `donut serve [--port N] [--lan]` | Runs the app in the foreground. `--lan` lets other computers look, never change anything |
 | `donut stop` | Stops the app |

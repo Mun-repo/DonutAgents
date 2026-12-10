@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- `donut import <folder>`: brings a project made with El Donut Agents (its `.eldonut` folder) into Donut Agents. Team with its full instructions, tasks, reports, images, charts, simulated opinions, decisions, journal and roadmap. The old folder is left as it is, and running the import again only adds what is new.
+- An agent can keep its own instructions (`.donut/prompts/<id>.md`) and its list of tools.
+- The machine picked for a new agent matches whole words, so a job title no longer lands on the wrong desk.
+
 ## 0.1.0
 
 First release of Donut Agents, a full rewrite of El Donut Agents as a general tool.

@@ -165,6 +165,9 @@ func (l *Live) resume() string {
 	if p.Focus != "" {
 		fmt.Fprintf(b, "Focus: %s\n", p.Focus)
 	}
+	if len(p.Read) > 0 {
+		fmt.Fprintf(b, "Read first, they hold the decisions and where things stand: %s\n", strings.Join(p.Read, ", "))
+	}
 	b.WriteString("Open tasks:\n")
 	for _, t := range p.Tasks {
 		if t.Status != "done" {

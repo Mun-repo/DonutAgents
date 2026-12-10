@@ -49,6 +49,7 @@ type Agent struct {
 	Effort   string  `json:"effort,omitempty"`
 	Pinned   bool    `json:"pinned,omitempty"` // model chosen by hand: the usage slider leaves it alone
 	Core     bool    `json:"core,omitempty"`
+	Tools    string  `json:"tools,omitempty"` // tool list kept from an imported agent
 	Skills   []Skill `json:"skills"`
 	Status   string  `json:"status"` // idle, working, waiting, blocked, done
 	Note     string  `json:"note,omitempty"`
@@ -95,6 +96,7 @@ type Package struct {
 	Open     bool   `json:"open"`              // still on the recipient's desk
 	Verdict  string `json:"verdict,omitempty"` // yes, redo
 	Feedback string `json:"feedback,omitempty"`
+	Src      string `json:"src,omitempty"` // where an imported package comes from
 }
 
 type Option struct {
@@ -166,6 +168,7 @@ type Project struct {
 	Asks     []*Ask     `json:"asks"`
 	Roadmap  []Phase    `json:"roadmap"`
 	Focus    string     `json:"focus"`
+	Read     []string   `json:"read,omitempty"` // notes the director reads when it resumes
 	Paused   bool       `json:"paused"`
 	Inbox    []Inbox    `json:"inbox"`
 	Sessions []Session  `json:"sessions"`

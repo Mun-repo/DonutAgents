@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 )
 
 func itoa(n int) string { return strconv.Itoa(n) }
@@ -921,8 +922,8 @@ func (l *Live) allowCommand() {
 }
 
 var stationWords = map[string]string{
-	"code": "dev code logiciel software front back api app web mobile program", "design": "design ui ux interface maquette logo graphi brand marque", "paint": "illustr dessin image art peint photo concept",
-	"model3d": "3d model blender sculpt cad impression print", "write": "redac writ texte copy content contenu article blog scenar story traduc transl", "research": "recherche research veille etude study source concurr",
+	"code": "dev code logiciel software front back api app web mobile program", "design": "design ui ux interface maquette logo graphi brand marque", "paint": "illustr dessin image artist peint photo",
+	"model3d": "3d model blender sculpt impression print", "write": "redac writ texte copy content contenu article blog scenar story traduc transl", "research": "recherche research veille etude study source concurr",
 	"data": "data donnee analy statist chiffre metric", "finance": "financ budget compta prix pricing econom argent money", "audio": "audio son sound musi voix voice podcast",
 	"video": "video film montage animation motion", "marketing": "market pub advert social reseaux communi campagne launch lancement seo growth", "qa": "qualit test controle review verif check",
 	"servers": "serveur server infra devops deplo cloud securit security base database", "legal": "legal juri law droit contrat rgpd gdpr conform", "lab": "scien lab experi chimi physi bio machine learning",
@@ -930,13 +931,16 @@ var stationWords = map[string]string{
 }
 
 func guessStation(s string) string {
-	s = accents.Replace(strings.ToLower(s))
+	words := strings.FieldsFunc(accents.Replace(strings.ToLower(s)), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
 	best, score := "write", 0
 	for _, st := range stations {
 		n := 0
 		for _, w := range strings.Fields(stationWords[st]) {
-			if strings.Contains(s, w) {
-				n++
+			for _, x := range words { // a word that starts like the keyword: "codeur" is code, "jeux" is not ux
+				if strings.HasPrefix(x, w) {
+					n++
+					break
+				}
 			}
 		}
 		if n > score {

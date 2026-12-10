@@ -194,6 +194,16 @@ func (s *Server) routes() http.Handler {
 		}
 		reply(w, 200, map[string]string{"id": id})
 	})
+	m.HandleFunc("POST /api/import", local(func(w http.ResponseWriter, r *http.Request) {
+		var in ImportIn
+		_ = json.NewDecoder(r.Body).Decode(&in)
+		id, out, err := reg.importOld(in)
+		if err != nil {
+			fail(w, 422, err)
+			return
+		}
+		reply(w, 200, map[string]string{"id": id, "out": out})
+	}))
 	m.HandleFunc("DELETE /api/p/{id}", with(func(w http.ResponseWriter, r *http.Request, l *Live) {
 		reg.forget(l.P.ID) // the folder and its files stay where they are
 		reply(w, 200, map[string]bool{"ok": true})

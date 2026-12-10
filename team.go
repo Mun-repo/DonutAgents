@@ -323,7 +323,14 @@ func (l *Live) agentDoc(a *Agent) string {
 	if a.Effort != "" && a.Model != "haiku" {
 		fmt.Fprintf(b, "effort: %s\n", a.Effort)
 	}
-	fmt.Fprintf(b, "---\n%s\n\n# %s\n\n%s\n", marker, a.Role, a.About)
+	if a.Tools != "" {
+		fmt.Fprintf(b, "tools: %s\n", a.Tools)
+	}
+	if own, err := os.ReadFile(filepath.Join(l.dir(), "prompts", a.ID+".md")); err == nil { // instructions kept from an import
+		fmt.Fprintf(b, "---\n%s\n\n%s", marker, own)
+	} else {
+		fmt.Fprintf(b, "---\n%s\n\n# %s\n\n%s\n", marker, a.Role, a.About)
+	}
 	if len(a.Skills) > 0 {
 		b.WriteString("\n## Skills\nRead the one you need, when you need it:\n")
 		for _, s := range a.Skills {

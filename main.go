@@ -27,6 +27,7 @@ const help = `Donut Agents %s
 
   donut open                 open the app for this folder (what /donut does)
   donut status               what the team is doing
+  donut import <folder>      bring in a project made with El Donut Agents (its .eldonut folder)
   donut install              put /donut in Claude Code
   donut update               get the latest version
   donut serve [--lan]        run the app here; --lan lets other computers look, never touch
@@ -160,6 +161,8 @@ func run(cmd string, o opts) error {
 		return nil
 	case "open":
 		return open(o)
+	case "import":
+		return importCmd(o)
 	}
 
 	id, err := projectID(o)
@@ -434,6 +437,35 @@ func open(o opts) error {
 		fmt.Println(st.Out)
 	}
 	fmt.Printf("Now run this in the background and read what it returns:\n%s wait -p %s\n", donutCmd(), res.ID)
+	return nil
+}
+
+// importCmd brings a project of the previous tool (<folder>/.eldonut) into <folder>/.donut.
+func importCmd(o opts) error {
+	folder := o.word(0)
+	if folder == "" {
+		folder = "."
+	}
+	folder, _ = filepath.Abs(folder)
+	if err := ensure(); err != nil {
+		return err
+	}
+	agents := o.get("agents")
+	if agents == "" {
+		conf := os.Getenv("CLAUDE_CONFIG_DIR")
+		if conf == "" {
+			h, _ := os.UserHomeDir()
+			conf = filepath.Join(h, ".claude")
+		}
+		agents = filepath.Join(conf, "agents")
+	}
+	in := ImportIn{Folder: folder, Lang: o.get("lang"), Agents: agents, Team: o.get("team"), Prefix: o.get("prefix"), Session: os.Getenv("CLAUDE_CODE_SESSION_ID")}
+	var out struct{ ID, Out string }
+	if err := call("POST", "/api/import", in, &out); err != nil {
+		return err
+	}
+	fmt.Println(out.Out)
+	fmt.Printf("See it: %s/#%s\n", serverURL(), out.ID)
 	return nil
 }
 
