@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7
+
+- The director directs and leaves the work to agents. On a real project, about 60% of the director's tokens went to work it did itself (app tools, shell, file reads), each call re-reading its whole conversation. Its rules now say so, and `wait` points it out when it makes hands-on calls itself, with the size each one re-reads.
+- `donut task T12` prints the call that launches (or relaunches) the agent of an open task.
+
 ## 0.1.6
 
 Fewer tokens than plain Claude Code agents. Measured on a real project's logs: an agent launched with no tool list started at about 79k tokens (every tool of every MCP server installed), against about 9k with a list, and re-read it on each call.

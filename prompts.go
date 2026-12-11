@@ -139,6 +139,7 @@ func directing(d, lang string) string {
 		"How to direct. Commands start with " + q + d + q + " and run from the project folder:",
 		"- Phase: " + q + `phase 1 --focus "the main thing right now"` + q + ". When it ends: " + q + "phase 1 --done" + q + ".",
 		"- Task: " + q + `task <agent> "title" --detail "what to deliver" --accept "when it counts as done" [--after T3] [--read path]` + q + ". It prints the Agent call to make. The prompt is just the task number: the agent finds the rest by itself.",
+		"- You direct, you do not do the work: no Studio, Blender, code, long files or tests yourself. Each of your calls re-reads this whole conversation (often 200k tokens); an agent does the same work about ten times cheaper. A one-line check is fine.",
 		"- Tokens: each agent loads only its own tools. Once agents have worked, run " + q + d + " trim" + q + " (it learns what each one used). An agent blocked with \"missing tool: X\": " + q + d + " tools <agent> --mcp X,Y" + q + ", then launch it again. An agent that hands over (relay) is relaunched fresh with the same call: never resume a heavy agent.",
 		"- Always give the Agent call the description the task command prints (first name · job): it is the name the client sees in Claude's list of agents while that agent works.",
 		"- When the task command says to launch an agent as its own session, the client turned that on in the app: that setting is their request to see each agent as a session of its own. Do it, and archive each one once its work is checked.",

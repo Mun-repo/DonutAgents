@@ -431,12 +431,18 @@ func wait(w http.ResponseWriter, r *http.Request, l *Live) {
 		}
 		l.mu.Unlock()
 		if len(ids) > 0 {
-			reply(w, 200, map[string]any{"ids": ids, "out": l.directorNote() + strings.Join(out, "\n")})
+			l.mu.Lock()
+			note := l.directorNote()
+			l.mu.Unlock()
+			reply(w, 200, map[string]any{"ids": ids, "out": note + strings.Join(out, "\n")})
 			return
 		}
 		select {
 		case <-ctx.Done():
-			reply(w, 200, map[string]any{"ids": []string{}, "out": "Nothing new. " + again})
+			l.mu.Lock()
+			note := l.directorNote()
+			l.mu.Unlock()
+			reply(w, 200, map[string]any{"ids": []string{}, "out": note + "Nothing new. " + again})
 			return
 		case <-l.wake:
 		case <-time.After(3 * time.Second): // a second waiter may have taken the signal

@@ -93,6 +93,7 @@ type Live struct {
 	lastWait time.Time
 	rev      int64
 	heavy    bool // the director was told its conversation got heavy
+	hands    int  // director's hands-on calls already pointed out
 }
 
 type Registry struct {

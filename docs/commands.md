@@ -8,6 +8,7 @@ You rarely type these yourself: `/donut` runs `donut open`, and Claude and the a
 |---|---|
 | `donut open [idea] [--lang fr\|en] [--new 1]` | Opens the app for the current folder, creating a project if there is none |
 | `donut status` | Prints what the team is doing |
+| `donut task T12` | Prints the call that launches (or relaunches) the agent of an open task |
 | `donut trim [--dry]` | Each agent that still loads every tool gets the list of what it really used in this project (basic tools plus the MCP servers it called). Saves tens of thousands of tokens per launch. `--dry` only shows what would change |
 | `donut tools <agent> --mcp A,B` | Sets the MCP servers an agent loads. `--all` gives it every tool again |
 | `donut relay <task> --note "..."` | For an agent whose context grew heavy: hands its task to a fresh agent with a short note |

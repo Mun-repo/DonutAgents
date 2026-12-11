@@ -226,10 +226,36 @@ func (l *Live) heavyNote(t *Task) string {
 	return fmt.Sprintf("\nYour context is %dk tokens and every call re-reads it. Finish the current step, then hand over: %s relay %s --note \"done, left, files, traps\" [--file <notes.md>]. Then stop: a fresh agent carries on from your note.", n/1000, donutCmd(), t.ID)
 }
 
+// handsOn tells a tool call that does the work itself (files, shell, an app) from one that directs.
+func handsOn(b block) bool {
+	n := b.Name
+	switch {
+	case n == "Bash" || n == "PowerShell":
+		return !strings.Contains(b.Input.Command, "donut")
+	case n == "Read" || n == "Edit" || n == "Write" || n == "MultiEdit" || n == "Grep" || n == "Glob" || n == "NotebookEdit":
+		return true
+	case strings.HasPrefix(n, "mcp__"):
+		s := strings.SplitN(strings.TrimPrefix(n, "mcp__"), "__", 2)[0]
+		return !strings.HasPrefix(s, "ccd_") && s != "claude-artifacts" && s != "visualize"
+	}
+	return false
+}
+
 func (l *Live) directorNote() string {
 	n := l.context("director", time.Time{})
-	if n < directorHeavy {
-		return ""
+	out := ""
+	l.usage.mu.Lock()
+	hands := 0
+	if a := l.usage.agents["director"]; a != nil {
+		hands = a.Hands - l.hands
+		l.hands = a.Hands
 	}
-	return fmt.Sprintf("Note: this conversation re-reads %dk tokens on each of your messages. Once nothing is running, tell the client in one sentence (say) that a new conversation costs far less, and that typing /donut there picks everything up.\n", n/1000)
+	l.usage.mu.Unlock()
+	if hands >= 4 && n > 40_000 {
+		out = fmt.Sprintf("Note: you made %d hands-on calls yourself since your last wait, each re-reading your %dk-token conversation. Give such work (Studio, Blender, code, long files, tests) to an agent: it does it about ten times cheaper.\n", hands, n/1000)
+	}
+	if n < directorHeavy {
+		return out
+	}
+	return out + fmt.Sprintf("Note: this conversation re-reads %dk tokens on each of your messages. Once nothing is running, tell the client in one sentence (say) that a new conversation costs far less, and that typing /donut there picks everything up.\n", n/1000)
 }

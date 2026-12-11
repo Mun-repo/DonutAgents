@@ -39,6 +39,7 @@ type AgentUsage struct {
 	Ctx    int64            `json:"ctx"`  // tokens re-read by its latest call
 	Base   int64            `json:"base"` // tokens of its first call: instructions and tools
 	CtxT   time.Time        `json:"-"`
+	Hands  int              `json:"hands"` // hands-on tool calls (files, shell, apps) made by the director itself
 }
 
 type logFile struct {
@@ -258,6 +259,9 @@ func (u *UsageBook) line(lf *logFile, raw []byte, since time.Time) bool {
 	for _, b := range blocks {
 		if b.Type != "tool_use" {
 			continue
+		}
+		if lf.agent == "director" && handsOn(b) {
+			a.Hands++
 		}
 		act := describe(b)
 		act.T = t.Local().Format(time.RFC3339)

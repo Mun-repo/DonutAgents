@@ -252,6 +252,9 @@ func (l *Live) apply(a Act) (string, error) {
 		if a.Status != "" {
 			l.setTask(t, a.Status)
 		}
+		if t.Status != "done" && t.Status != "cancelled" {
+			return t.ID + " → " + l.launch(t), nil // the call to (re)launch its agent
+		}
 	case "start":
 		return l.start(a)
 	case "step":
