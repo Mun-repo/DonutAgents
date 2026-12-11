@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10
+
+- The director stays light with no new conversation to open: Donut Agents sets, in the project's own `.claude/settings.local.json`, Claude Code's auto-compaction at 160k tokens (instead of about 400k), a summary that keeps only what the client said and what is running, and a hook that gives the project's state back right after. Other settings in that file are kept.
+- "Agents shown in Claude" stays off unless turned on: it launches full sessions, which start about eight times heavier than a light agent.
+
 ## 0.1.9
 
 Saving tokens is now built in and visible. Measured on one small task (read a file, reply one line): 89,072 tokens for an agent that loads every installed tool, 13,003 for one that loads only its own.

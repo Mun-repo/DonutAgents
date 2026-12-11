@@ -288,6 +288,7 @@ func (l *Live) writeAgents() {
 	if p.Folder == "" {
 		return
 	}
+	l.writeSettings()
 	dir := filepath.Join(p.Folder, ".claude", "agents")
 	keep := map[string]bool{}
 	for _, a := range p.Agents {

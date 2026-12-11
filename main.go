@@ -199,6 +199,11 @@ func run(cmd string, o opts) error {
 	switch cmd {
 	case "wait":
 		return waitCmd(id, o)
+	case "hook":
+		if o.word(0) == "precompact" {
+			fmt.Println(compactNote)
+		}
+		return nil
 	case "status", "resume":
 		var out struct{ Out string }
 		if err := call("GET", "/api/p/"+id+"/resume", nil, &out); err != nil {

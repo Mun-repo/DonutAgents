@@ -22,8 +22,53 @@ import (
 
 const (
 	agentHeavy    = 90_000  // tokens re-read on each call before an agent hands over
-	directorHeavy = 160_000 // same for the director, who then suggests a fresh conversation
+	compactAt     = 160_000 // the director's conversation is compacted by Claude Code at this size
+	directorHeavy = 200_000 // past this, compaction did not happen: the director suggests a fresh conversation
 )
+
+// writeSettings makes Claude Code keep the director light by itself, in the project's local settings
+// (the user's own file, never shared): its conversation is compacted at compactAt tokens, the summary
+// keeps what matters, and right after, the project's state is read again from Donut Agents.
+// Whatever else the file holds is kept. A file that cannot be read is left alone.
+func (l *Live) writeSettings() {
+	path := filepath.Join(l.P.Folder, ".claude", "settings.local.json")
+	cfg := map[string]any{}
+	if b, err := os.ReadFile(path); err == nil && json.Unmarshal(b, &cfg) != nil {
+		return
+	}
+	changed := false
+	if _, ok := cfg["autoCompactWindow"]; !ok {
+		cfg["autoCompactWindow"], changed = compactAt, true
+	}
+	hooks, _ := cfg["hooks"].(map[string]any)
+	if hooks == nil {
+		hooks = map[string]any{}
+	}
+	add := func(event, matcher, command string) {
+		list, _ := hooks[event].([]any)
+		if b, _ := json.Marshal(list); bytes.Contains(b, []byte("donut")) {
+			return // already there, or set by the user
+		}
+		hooks[event] = append(list, map[string]any{"matcher": matcher, "hooks": []any{map[string]any{"type": "command", "command": command}}})
+		changed = true
+	}
+	d := donutCmd()
+	add("PreCompact", "", d+" hook precompact")
+	add("SessionStart", "compact", d+" status")
+	if !changed {
+		return
+	}
+	cfg["hooks"] = hooks
+	b, _ := json.MarshalIndent(cfg, "", " ")
+	_ = os.MkdirAll(filepath.Dir(path), 0o755)
+	tmp := path + ".tmp"
+	if os.WriteFile(tmp, append(b, '\n'), 0o644) == nil {
+		_ = os.Rename(tmp, path)
+	}
+}
+
+// compactNote is what Claude Code is told to keep when it compacts the director's conversation.
+const compactNote = `This conversation directs a Donut Agents project. The project's state (tasks, agents, deliveries, roadmap) lives in Donut Agents and is given back right after this summary: do not copy it. Keep only what is not written there: what the client asked or decided in their own words and not yet done, promises made to them, and the agents running now with their task numbers. Drop tool outputs, file contents, screenshots and finished work. Short.`
 
 var webStations = map[string]bool{"research": true, "marketing": true, "legal": true, "finance": true, "data": true, "support": true}
 
