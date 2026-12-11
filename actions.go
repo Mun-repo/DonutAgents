@@ -231,7 +231,7 @@ func (l *Live) apply(a Act) (string, error) {
 		if t.Owner == "director" {
 			return t.ID, nil
 		}
-		return t.ID + " → launch: Agent(subagent_type=\"da-" + t.Owner + "\", prompt=\"" + t.ID + "\", run_in_background=true)", nil
+		return t.ID + " → launch: Agent(subagent_type=\"da-" + t.Owner + "\", description=\"" + p.label(t.Owner) + "\", prompt=\"" + t.ID + "\", run_in_background=true)", nil
 	case "task.set":
 		t := p.task(a.ID)
 		if t == nil {
@@ -401,6 +401,19 @@ func (l *Live) apply(a Act) (string, error) {
 		return "", errors.New("unknown action: " + a.Do)
 	}
 	return "ok", nil
+}
+
+// label is how an agent shows in Claude's list of running agents: its first name, then its job.
+func (p *Project) label(id string) string {
+	a := p.agent(id)
+	if a == nil {
+		return id
+	}
+	role, _, _ := strings.Cut(a.Role, " (")
+	if a.Name == "" {
+		return cut(oneLine(role), 40)
+	}
+	return cut(oneLine(a.Name+" · "+role), 40)
 }
 
 func (p *Project) ids() []string {

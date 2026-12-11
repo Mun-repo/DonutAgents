@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Agents launched by the director carry their first name and job (for example "Ada · Codeur") as their description, so Claude's list of running agents shows who is working.
+
 ## 0.1.3
 
 - Each desk, with the agent standing next to it, sits in the middle of its place: nothing sticks out of an area any more. A short last row and a short block in a tall area are centred too.

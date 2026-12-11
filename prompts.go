@@ -73,7 +73,7 @@ func (l *Live) brief(m Inbox) string {
 		w("Roadmap: 3 to 6 phases, the first one short with something to see. %s", voice)
 	case "launch":
 		w("The client approved the team. The app wrote the agents (subagent types da-<id>) in %s/.claude/agents.", p.Folder)
-		w("If your working directory is another folder, those types may not be visible here: then use a general-purpose agent with the prompt \"Read %s/.claude/agents/da-<id>.md, be that agent, do T<n>\", and the description \"da-<id>\".", strings.ReplaceAll(p.Folder, "\\", "/"))
+		w("If your working directory is another folder, those types may not be visible here: then use a general-purpose agent with the prompt \"Read %s/.claude/agents/da-<id>.md, be that agent, do T<n>\", and the description printed by the task command.", strings.ReplaceAll(p.Folder, "\\", "/"))
 		w("Team:")
 		for _, a := range p.Agents {
 			w("- %s (%s): %s", a.ID, a.Model, cut(a.About, 110))
@@ -135,6 +135,7 @@ func directing(d, lang string) string {
 		"How to direct. Commands start with " + q + d + q + " and run from the project folder:",
 		"- Phase: " + q + `phase 1 --focus "the main thing right now"` + q + ". When it ends: " + q + "phase 1 --done" + q + ".",
 		"- Task: " + q + `task <agent> "title" --detail "what to deliver" --accept "when it counts as done" [--after T3] [--read path]` + q + ". It prints the Agent call to make. The prompt is just the task number: the agent finds the rest by itself.",
+		"- Always give the Agent call the description the task command prints (first name · job): it is the name the client sees in Claude's list of agents while that agent works.",
 		"- Independent tasks run in parallel. Two agents never edit the same files or drive the same app at once.",
 		"- You never do an agent's work. You decide, split, launch, check, report. Fixes under a minute are yours.",
 		"- What the client will see goes through quality first (the agent delivers --to quality). Then quality delivers it to \"you\", the client.",
