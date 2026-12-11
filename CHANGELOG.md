@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- A project opened with this version gets the settings that keep the director light right away, without waiting for its agents to change.
+
 ## 0.1.10
 
 - The director stays light with no new conversation to open: Donut Agents sets, in the project's own `.claude/settings.local.json`, Claude Code's auto-compaction at 160k tokens (instead of about 400k), a summary that keeps only what the client said and what is running, and a hook that gives the project's state back right after. Other settings in that file are kept.

@@ -138,6 +138,13 @@ func (r *Registry) get(id string) (*Live, error) {
 	}
 	r.live[id] = l
 	go l.learnFull()
+	go func() { // a project made with an older version gets the settings that keep the director light
+		l.mu.Lock()
+		defer l.mu.Unlock()
+		if l.P.Folder != "" && len(l.P.Agents) > 0 {
+			l.writeSettings()
+		}
+	}()
 	return l, nil
 }
 
