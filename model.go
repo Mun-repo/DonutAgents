@@ -82,6 +82,8 @@ type Task struct {
 	Created  string   `json:"created"`
 	Started  string   `json:"started,omitempty"`
 	Finished string   `json:"finished,omitempty"`
+	Tokens   int64    `json:"tokens,omitempty"` // what its agent spent on it (tokens in and out)
+	Spent0   int64    `json:"spent0,omitempty"` // the agent's count when the task (re)started
 }
 
 type Package struct {
@@ -150,6 +152,7 @@ type Session struct {
 type Project struct {
 	ID       string     `json:"id"`
 	Name     string     `json:"name"`
+	FullBase int64      `json:"fullBase,omitempty"` // tokens an agent starts with when it loads every tool, learned from the logs
 	Idea     string     `json:"idea"`
 	Brief    string     `json:"brief"`
 	Lang     string     `json:"lang"`

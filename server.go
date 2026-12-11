@@ -562,6 +562,7 @@ func loop() {
 			changed, ended := l.usage.scan(p)
 			l.mu.Lock()
 			for _, id := range ended {
+				go l.autoTrim(id)
 				if a := l.P.agent(id); a != nil && a.Status == "working" && a.Model != "session" {
 					l.setAgent(id, "waiting", "")
 					changed = true

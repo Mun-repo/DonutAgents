@@ -39,6 +39,7 @@ type AgentUsage struct {
 	Ctx    int64            `json:"ctx"`  // tokens re-read by its latest call
 	Base   int64            `json:"base"` // tokens of its first call: instructions and tools
 	CtxT   time.Time        `json:"-"`
+	Saved  int64            `json:"saved"` // tokens not re-read thanks to a light start (only its own tools)
 	Hands  int              `json:"hands"` // hands-on tool calls (files, shell, apps) made by the director itself
 }
 
@@ -49,6 +50,7 @@ type logFile struct {
 	last   Tokens
 	ended  bool
 	begun  bool
+	base   int64 // tokens of this run's first call
 }
 
 type UsageBook struct {
@@ -56,6 +58,7 @@ type UsageBook struct {
 	files  map[string]*logFile
 	agents map[string]*AgentUsage
 	seen   map[string]time.Time
+	full   int64 // tokens of a start with every tool loaded, learned from the logs
 }
 
 func newUsageBook() *UsageBook {
@@ -244,7 +247,13 @@ func (u *UsageBook) line(lf *logFile, raw []byte, since time.Time) bool {
 		a.Calls++
 		a.Ctx, a.CtxT = l.Message.Usage.In+l.Message.Usage.Write+l.Message.Usage.Cached, t
 		if !lf.begun {
-			lf.begun, a.Base = true, a.Ctx
+			lf.begun, lf.base, a.Base = true, a.Ctx, a.Ctx
+			if lf.agent != "director" && lf.base > u.full {
+				u.full = lf.base
+			}
+		}
+		if lf.agent != "director" && u.full > 0 && lf.base < u.full*6/10 {
+			a.Saved += u.full - lf.base // every call re-reads its start: a light start saves that much each time
 		}
 	}
 	d := Tokens{In: n.In - lf.last.In, Out: n.Out - lf.last.Out, Cache: n.Cache - lf.last.Cache}

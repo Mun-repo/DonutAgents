@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.9
+
+Saving tokens is now built in and visible. Measured on one small task (read a file, reply one line): 89,072 tokens for an agent that loads every installed tool, 13,003 for one that loads only its own.
+
+- "Saved" counter in the top bar and the usage panel: the tokens agents did not have to re-read, compared with plain Claude Code where each agent loads every installed tool on each call. Measured in the logs: the size of a start with every tool is learned from past runs on the machine.
+- Automatic: after its first run, an agent keeps only the tools it used. No need to run `donut trim` any more (it still does all agents at once).
+- Cost of each task: what its agent spent on it, shown in the agent's task list and in "Costliest tasks".
+- Default rules: at most 3 screenshots per task unless the look is the task, a final reply of 5 lines at most (the detail goes in the file), tasks sized to be finished in one go, quality checks only where players will see it or it could break.
+
 ## 0.1.8
 
 - "Agents shown in Claude": the director was falling back to a plain agent because the session tool is not loaded at the start of a conversation. The launch call now tells it to load that tool first, and to fall back only if it is missing or refused.

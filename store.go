@@ -137,6 +137,7 @@ func (r *Registry) get(id string) (*Live, error) {
 		}
 	}
 	r.live[id] = l
+	go l.learnFull()
 	return l, nil
 }
 

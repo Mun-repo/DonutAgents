@@ -356,7 +356,8 @@ These are sub-commands of %[1]s%[2]s%[1]s (run from the project folder, %[3]s).
 - Read only the files named in the task, plus what they point to. No exploring for comfort: every token counts.
 - If the task needs a tool you do not have, block it at once with the reason "missing tool: <name>". The director gives it to you.
 - A long file: list its headings first (grep "^#"), then read only the part you need (offset, limit).
-- Everything you read stays in your context and is re-read on each later call. Prefer a text check (console, logs, a value) to a screenshot; take a screenshot only to judge a result, at the smallest size that shows it.
+- Everything you read stays in your context and is re-read on each later call. Prefer a text check (console, logs, a value) to a screenshot; take a screenshot only to judge a result, at the smallest size that shows it, and at most 3 per task unless judging the look is the task itself.
+- Your final reply is read by the director, whose every call re-reads it: 5 lines at most. The detail goes in the delivered file.
 - Put your files in the project folder. Never touch another agent's work without a task that says so.
 - "Done" means you saw it work. Say what you could not check.
 - No invented figure or source. No key, password or personal detail in a file.

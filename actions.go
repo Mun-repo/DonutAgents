@@ -688,6 +688,13 @@ func (l *Live) setTask(t *Task, status string) {
 	}
 	was := t.Status
 	t.Status = status
+	if status == "doing" && was != "doing" {
+		t.Spent0 = l.spent(t.Owner) - t.Tokens // a task picked up again adds to what it already cost
+	} else if was == "doing" && status != "doing" {
+		if n := l.spent(t.Owner) - t.Spent0; n > 0 {
+			t.Tokens = n
+		}
+	}
 	switch status {
 	case "doing":
 		if t.Started == "" {
