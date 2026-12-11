@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8
+
+- "Agents shown in Claude": the director was falling back to a plain agent because the session tool is not loaded at the start of a conversation. The launch call now tells it to load that tool first, and to fall back only if it is missing or refused.
+
 ## 0.1.7
 
 - The director directs and leaves the work to agents. On a real project, about 60% of the director's tokens went to work it did itself (app tools, shell, file reads), each call re-reading its whole conversation. Its rules now say so, and `wait` points it out when it makes hands-on calls itself, with the size each one re-reads.
