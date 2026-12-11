@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- New setting, "Agents shown in Claude": in the Claude desktop app, each agent the director puts to work runs as its own session, named after the agent ("Ada · Codeur"), listed under the director's session, and archived once its work is checked. Off by default; without the desktop app, agents run as before.
+
 ## 0.1.4
 
 - Agents launched by the director carry their first name and job (for example "Ada · Codeur") as their description, so Claude's list of running agents shows who is working.

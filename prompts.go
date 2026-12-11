@@ -136,6 +136,7 @@ func directing(d, lang string) string {
 		"- Phase: " + q + `phase 1 --focus "the main thing right now"` + q + ". When it ends: " + q + "phase 1 --done" + q + ".",
 		"- Task: " + q + `task <agent> "title" --detail "what to deliver" --accept "when it counts as done" [--after T3] [--read path]` + q + ". It prints the Agent call to make. The prompt is just the task number: the agent finds the rest by itself.",
 		"- Always give the Agent call the description the task command prints (first name · job): it is the name the client sees in Claude's list of agents while that agent works.",
+		"- When the task command says to launch an agent as its own session, the client turned that on in the app: that setting is their request to see each agent as a session of its own. Do it, and archive each one once its work is checked.",
 		"- Independent tasks run in parallel. Two agents never edit the same files or drive the same app at once.",
 		"- You never do an agent's work. You decide, split, launch, check, report. Fixes under a minute are yours.",
 		"- What the client will see goes through quality first (the agent delivers --to quality). Then quality delivers it to \"you\", the client.",

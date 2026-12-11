@@ -176,7 +176,7 @@ function drawPop() {
       <button class="mi" data-do="pause">${icon(p.paused ? 'play' : 'pause', 16)}<b>${t(p.paused ? 'resumeP' : 'pauseP')}</b></button>
       <h6>${t('projects')}</h6>${(app.projects || []).filter(x => x.Name).slice(0, 6).map(x => `<a class="mi ${x.ID === S.id ? 'on' : ''}" href="#${x.ID}"><b>${esc(x.Name)}</b><em>${x.Agents} agents</em></a>`).join('')}<a class="mi" href="#new">${icon('plus', 16)}<b>${t('newProject')}</b></a>
       <h6>${t('folderIs')}</h6><p class="soft path">${esc(p.folder)}</p>
-      ${sw('auto', pr.autoUpdate, t('autoUpdate'))}<div class="setr"><span class="soft">${t('version', S.v.version)}</span><button class="btn sm ghost" data-do="${app.update ? 'update' : 'check'}">${app.update ? t('updNow') + ' · ' + app.update.version : t('checkUpd')}</button></div>`}</div>`; }
+      ${sw('sessions', pr.agentSessions, t('agentSessions'), t('agentSessionsSub'))}${sw('auto', pr.autoUpdate, t('autoUpdate'))}<div class="setr"><span class="soft">${t('version', S.v.version)}</span><button class="btn sm ghost" data-do="${app.update ? 'update' : 'check'}">${app.update ? t('updNow') + ' · ' + app.update.version : t('checkUpd')}</button></div>`}</div>`; }
   put(n, 'pop', h);
 }
 
@@ -221,6 +221,7 @@ async function onChange(e) {
   const d = e.target.dataset;
   if (d.set === 'usage') return act('usage', { n: +e.target.value });
   if (d.set && sheet) return act('agent.edit', { id: sheet, [d.set]: e.target.value });
+  if (d.pref === 'sessions') { S.app.prefs = await post('/api/prefs', { agentSessions: e.target.checked }); return; }
   if (d.pref === 'auto') { S.app.prefs = await post('/api/prefs', { autoUpdate: e.target.checked }); return; }
   if (d.pref === 'notify') { if (e.target.checked && Notification.permission !== 'granted') { const r = await Notification.requestPermission(); if (r !== 'granted') e.target.checked = false; } return setPref('notify', e.target.checked); }
   if (d.pref) setPref(d.pref, e.target.checked);

@@ -26,7 +26,8 @@ type ServerInfo struct {
 }
 
 type Prefs struct {
-	Auto bool `json:"autoUpdate"`
+	Auto     bool `json:"autoUpdate"`
+	Sessions bool `json:"agentSessions"` // in the Claude desktop app, each agent runs as its own session, listed by name
 }
 
 func infoPath() string  { return filepath.Join(home(), "server.json") }

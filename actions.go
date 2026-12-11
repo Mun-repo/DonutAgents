@@ -231,7 +231,7 @@ func (l *Live) apply(a Act) (string, error) {
 		if t.Owner == "director" {
 			return t.ID, nil
 		}
-		return t.ID + " → launch: Agent(subagent_type=\"da-" + t.Owner + "\", description=\"" + p.label(t.Owner) + "\", prompt=\"" + t.ID + "\", run_in_background=true)", nil
+		return t.ID + " → " + l.launch(t), nil
 	case "task.set":
 		t := p.task(a.ID)
 		if t == nil {
@@ -401,6 +401,30 @@ func (l *Live) apply(a Act) (string, error) {
 		return "", errors.New("unknown action: " + a.Do)
 	}
 	return "ok", nil
+}
+
+// launch is the call the director makes to put an agent on a task.
+func (l *Live) launch(t *Task) string {
+	p := l.P
+	agent := "Agent(subagent_type=\"da-" + t.Owner + "\", description=\"" + p.label(t.Owner) + "\", prompt=\"" + t.ID + "\", run_in_background=true)"
+	if !prefs().Sessions {
+		return "launch: " + agent
+	}
+	a, extra := p.agent(t.Owner), ""
+	if a != nil && has([]string{"opus", "sonnet", "haiku"}, a.Model) {
+		extra += ", model=<the latest " + a.Model + " model id>"
+	}
+	if a != nil && a.Effort != "" {
+		extra += ", effort=\"" + a.Effort + "\""
+	}
+	folder := strings.ReplaceAll(p.Folder, "\\", "/")
+	return fmt.Sprintf(`launch it as its own session, so the client sees it by name in Claude's list:
+start_session(initiation="user_asked", context="fresh", title=%q, name=%q, use_worktree=false, wake_when_done=true%s,
+  prompt="You are the agent da-%s of this project. Read %s/.claude/agents/da-%s.md and follow it exactly. Your task is %s: begin with %s start %s",
+  background="Project %s, run with Donut Agents in %s. The director, the session that started you, splits the work; the client follows it in the Donut Agents app. Do only your task, deliver it, then stop.")
+When it reports back and its delivery is checked: archive_session it, so it leaves the list.
+No start_session tool here (not the Claude desktop app)? Then: %s`,
+		p.label(t.Owner), slug(t.Owner+"-"+t.ID), extra, t.Owner, folder, t.Owner, t.ID, donutCmd(), t.ID, oneLine(p.Name), folder, agent)
 }
 
 // label is how an agent shows in Claude's list of running agents: its first name, then its job.
