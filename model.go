@@ -37,23 +37,24 @@ type Skill struct {
 }
 
 type Agent struct {
-	ID       string  `json:"id"`
-	Name     string  `json:"name"`
-	Role     string  `json:"role"`
-	About    string  `json:"about"`
-	Category string  `json:"category"`
-	Station  string  `json:"station"`
-	Hat      string  `json:"hat"`
-	Weight   int     `json:"weight"` // 1 light, 2 standard, 3 critical
-	Model    string  `json:"model"`
-	Effort   string  `json:"effort,omitempty"`
-	Pinned   bool    `json:"pinned,omitempty"` // model chosen by hand: the usage slider leaves it alone
-	Core     bool    `json:"core,omitempty"`
-	Tools    string  `json:"tools,omitempty"` // tool list kept from an imported agent
-	Skills   []Skill `json:"skills"`
-	Status   string  `json:"status"` // idle, working, waiting, blocked, done
-	Note     string  `json:"note,omitempty"`
-	Since    string  `json:"since,omitempty"`
+	ID       string   `json:"id"`
+	Name     string   `json:"name"`
+	Role     string   `json:"role"`
+	About    string   `json:"about"`
+	Category string   `json:"category"`
+	Station  string   `json:"station"`
+	Hat      string   `json:"hat"`
+	Weight   int      `json:"weight"` // 1 light, 2 standard, 3 critical
+	Model    string   `json:"model"`
+	Effort   string   `json:"effort,omitempty"`
+	Pinned   bool     `json:"pinned,omitempty"` // model chosen by hand: the usage slider leaves it alone
+	Core     bool     `json:"core,omitempty"`
+	Tools    string   `json:"tools,omitempty"` // explicit tool list (imported, or learned by trim)
+	MCP      []string `json:"mcp,omitempty"`   // MCP servers this agent needs, by name
+	Skills   []Skill  `json:"skills"`
+	Status   string   `json:"status"` // idle, working, waiting, blocked, done
+	Note     string   `json:"note,omitempty"`
+	Since    string   `json:"since,omitempty"`
 }
 
 type Step struct {

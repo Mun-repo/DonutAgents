@@ -34,8 +34,10 @@ const help = `Donut Agents %s
   donut stop                 stop the app
   donut uninstall            remove /donut from Claude Code
 
-For the agents: start, step, deliver, block
-For the director: wait, say, ask, task, phase, roadmap, team, agent, usage
+  donut trim [--dry]          each agent loads only the tools it really used (saves tokens)
+
+For the agents: start, step, deliver, block, relay
+For the director: wait, say, ask, task, phase, roadmap, team, agent, usage, tools
 `
 
 // opts holds the words and the --flags of a command. A flag can be repeated.
@@ -44,7 +46,7 @@ type opts struct {
 	flags map[string][]string
 }
 
-var switches = map[string]bool{"done": true, "report": true, "more": true, "lan": true, "quiet": true, "notify": true, "check": true}
+var switches = map[string]bool{"dry": true, "all": true, "done": true, "report": true, "more": true, "lan": true, "quiet": true, "notify": true, "check": true}
 
 func parseArgs(args []string) opts {
 	o := opts{flags: map[string][]string{}}
@@ -233,6 +235,20 @@ func run(cmd string, o opts) error {
 		return act(Act{Do: "step", ID: o.word(0), Text: o.get("add")})
 	case "deliver":
 		return act(Act{Do: "deliver", ID: o.word(0), To: strings.TrimPrefix(o.get("to"), "da-"), Title: o.get("title"), Note: o.get("note"), Files: o.flags["file"], Report: o.get("report") != "", More: o.get("more") != "", Mode: strings.TrimPrefix(o.get("from"), "da-")})
+	case "relay":
+		return act(Act{Do: "relay", ID: o.word(0), Note: o.get("note"), Files: o.flags["file"]})
+	case "trim":
+		a := Act{Do: "trim"}
+		if o.get("dry") != "" {
+			a.Mode = "dry"
+		}
+		return act(a)
+	case "tools":
+		a := Act{Do: "agent.tools", ID: strings.TrimPrefix(o.word(0), "da-"), List: o.list("mcp", ",")}
+		if o.get("all") != "" {
+			a.Mode = "all"
+		}
+		return act(a)
 	case "block":
 		return act(Act{Do: "block", ID: o.word(0), Text: strings.Join(o.words[min(1, len(o.words)):], " ")})
 	case "say":

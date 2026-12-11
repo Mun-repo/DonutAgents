@@ -431,7 +431,7 @@ func wait(w http.ResponseWriter, r *http.Request, l *Live) {
 		}
 		l.mu.Unlock()
 		if len(ids) > 0 {
-			reply(w, 200, map[string]any{"ids": ids, "out": strings.Join(out, "\n")})
+			reply(w, 200, map[string]any{"ids": ids, "out": l.directorNote() + strings.Join(out, "\n")})
 			return
 		}
 		select {
@@ -568,6 +568,15 @@ func loop() {
 					l.setAgent("director", st, "")
 				}
 				changed = true
+			}
+			if n := l.context("director", time.Time{}); n >= directorHeavy && !l.heavy {
+				l.heavy = true // once per conversation that grows heavy
+				l.event("heavy", "director", l.P.say(
+					fmt.Sprintf("La conversation du directeur relit %d k jetons à chaque message. Une nouvelle conversation avec /donut reprend tout, pour bien moins cher.", n/1000),
+					fmt.Sprintf("The director's conversation re-reads %dk tokens on each message. A new conversation with /donut picks everything up, for far less.", n/1000)), "", true)
+				changed = true
+			} else if n > 0 && n < directorHeavy/2 {
+				l.heavy = false
 			}
 			if changed {
 				l.poke()

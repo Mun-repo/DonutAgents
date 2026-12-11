@@ -175,6 +175,9 @@ func (p *Project) addAgent(a *Agent) *Agent {
 		if len(a.Skills) > 0 {
 			old.Skills = a.Skills
 		}
+		if len(a.MCP) > 0 {
+			old.MCP, old.Tools = a.MCP, ""
+		}
 		a = old
 	} else {
 		if p.cat(a.Category) == nil {
@@ -323,8 +326,8 @@ func (l *Live) agentDoc(a *Agent) string {
 	if a.Effort != "" && a.Model != "haiku" {
 		fmt.Fprintf(b, "effort: %s\n", a.Effort)
 	}
-	if a.Tools != "" {
-		fmt.Fprintf(b, "tools: %s\n", a.Tools)
+	if tools := l.toolsFor(a); tools != "" { // only what it uses: every MCP tool otherwise costs ~70k tokens per launch
+		fmt.Fprintf(b, "tools: %s\n", tools)
 	}
 	if own, err := os.ReadFile(filepath.Join(l.dir(), "prompts", a.ID+".md")); err == nil { // instructions kept from an import
 		fmt.Fprintf(b, "---\n%s\n\n%s", marker, own)
@@ -351,6 +354,9 @@ These are sub-commands of %[1]s%[2]s%[1]s (run from the project folder, %[3]s).
 
 ## Rules
 - Read only the files named in the task, plus what they point to. No exploring for comfort: every token counts.
+- If the task needs a tool you do not have, block it at once with the reason "missing tool: <name>". The director gives it to you.
+- A long file: list its headings first (grep "^#"), then read only the part you need (offset, limit).
+- Everything you read stays in your context and is re-read on each later call. Prefer a text check (console, logs, a value) to a screenshot; take a screenshot only to judge a result, at the smallest size that shows it.
 - Put your files in the project folder. Never touch another agent's work without a task that says so.
 - "Done" means you saw it work. Say what you could not check.
 - No invented figure or source. No key, password or personal detail in a file.

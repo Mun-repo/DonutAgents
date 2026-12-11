@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.6
+
+Fewer tokens than plain Claude Code agents. Measured on a real project's logs: an agent launched with no tool list started at about 79k tokens (every tool of every MCP server installed), against about 9k with a list, and re-read it on each call.
+
+- Each agent loads only the tools it uses: basic tools plus the MCP servers named for it (`mcp` in the team). An agent whose needs are unknown keeps every tool until `donut trim` learns, from its past runs, which servers it really called. The usage panel has a "Lighten the agents" button for the same thing.
+- `donut tools <agent> --mcp A,B` sets an agent's servers by hand (`--all` gives back every tool). An agent missing a tool blocks with "missing tool: X" instead of working around it.
+- Hand-over: once an agent re-reads more than 90k tokens per call, its next step tells it to stop cleanly with `donut relay <task> --note "..."`; the director relaunches a fresh agent that starts from the note.
+- When the director's own conversation re-reads more than 160k tokens per message, the app and the director suggest a new conversation (`/donut` picks everything up).
+- The usage panel shows, per agent, what it loads at start and what it re-reads per call.
+- Agents are told to read long files by section and to prefer a text check to a screenshot.
+
 ## 0.1.5
 
 - New setting, "Agents shown in Claude": in the Claude desktop app, each agent the director puts to work runs as its own session, named after the agent ("Ada · Codeur"), listed under the director's session, and archived once its work is checked. Off by default; without the desktop app, agents run as before.

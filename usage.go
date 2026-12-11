@@ -36,6 +36,9 @@ type AgentUsage struct {
 	Now    Activity         `json:"now"`
 	Trail  []Activity       `json:"trail"`
 	Made   []string         `json:"made"` // files written, newest last
+	Ctx    int64            `json:"ctx"`  // tokens re-read by its latest call
+	Base   int64            `json:"base"` // tokens of its first call: instructions and tools
+	CtxT   time.Time        `json:"-"`
 }
 
 type logFile struct {
@@ -44,6 +47,7 @@ type logFile struct {
 	msg    string // last message id: its usage is repeated on every block, only the last one counts
 	last   Tokens
 	ended  bool
+	begun  bool
 }
 
 type UsageBook struct {
@@ -237,6 +241,10 @@ func (u *UsageBook) line(lf *logFile, raw []byte, since time.Time) bool {
 	if l.Message.ID != lf.msg {
 		lf.msg, lf.last = l.Message.ID, Tokens{}
 		a.Calls++
+		a.Ctx, a.CtxT = l.Message.Usage.In+l.Message.Usage.Write+l.Message.Usage.Cached, t
+		if !lf.begun {
+			lf.begun, a.Base = true, a.Ctx
+		}
 	}
 	d := Tokens{In: n.In - lf.last.In, Out: n.Out - lf.last.Out, Cache: n.Cache - lf.last.Cache}
 	lf.last = n

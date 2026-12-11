@@ -255,7 +255,42 @@ func (l *Live) apply(a Act) (string, error) {
 	case "start":
 		return l.start(a)
 	case "step":
-		return l.step(a)
+		out, err := l.step(a)
+		if t := p.task(a.ID); err == nil && t != nil {
+			out += l.heavyNote(t)
+		}
+		return out, err
+	case "relay":
+		t := p.task(a.ID)
+		if t == nil {
+			return "", errors.New("no task " + a.ID)
+		}
+		k := Act{ID: t.ID, To: t.Owner, Title: p.say("Relais : ", "Hand-over: ") + t.Title, Note: a.Note, Files: a.Files, More: true}
+		if _, err := l.deliver(k); err != nil {
+			return "", err
+		}
+		l.setAgent(t.Owner, "waiting", "")
+		l.event("relay", t.Owner, p.say("Passe le relais à un agent neuf, pour économiser.", "Hands over to a fresh agent, to save tokens."), t.ID, false)
+		l.tell("relay", t.Owner, a.Note, map[string]any{"task": t.ID, "launch": l.launch(t)})
+		return "ok. Stop now: the director relaunches a fresh agent with your note.", nil
+	case "trim":
+		return l.trim(a.Mode == "dry"), nil
+	case "agent.tools":
+		x := p.agent(a.ID)
+		if x == nil {
+			return "", errors.New("no agent " + a.ID)
+		}
+		if a.Mode == "all" {
+			x.Tools, x.MCP = "*", nil
+		} else {
+			x.MCP = a.List
+			x.Tools = toolList(x.Station, a.List)
+		}
+		l.writeAgents()
+		if s := l.toolsFor(x); s != "" {
+			return x.ID + " tools: " + s, nil
+		}
+		return x.ID + " keeps every tool", nil
 	case "deliver":
 		return l.deliver(a)
 	case "block":

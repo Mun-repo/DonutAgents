@@ -52,7 +52,7 @@ func (l *Live) brief(m Inbox) string {
 		w("Build the team for %q. The client is watching it appear. Folder: %s. The brief is in .donut/BRIEF.md there, if you no longer have the answers in mind.", p.Name, p.Folder)
 		w("Already there: director (you), reporter, quality, workshop, saver. Add %s agents, the ones that matter for THIS project, each with one clear job and no overlap.", size)
 		w("Write JSON to a temporary file, then run %s. For more than 8 agents, do it in two or three files, category by category, so the client sees them arrive.", cmd("team <file>"))
-		w(`{"categories":[{"id":"slug","name":"1 or 2 words","color":"#RRGGBB","blurb":"3 to 6 words"}],"agents":[{"id":"short-slug","role":"job title","about":"1 or 2 sentences: what it does, what it delivers","category":"slug","station":"...","hat":"...","weight":1|2|3,"skills":[{"name":"...","description":"when to use it","how":["4 to 7 precise steps or rules, specific to this project"]}]}],"roadmap":[{"title":"...","goal":"what the client can see at the end","steps":[{"t":"..."}]}]}`)
+		w(`{"categories":[{"id":"slug","name":"1 or 2 words","color":"#RRGGBB","blurb":"3 to 6 words"}],"agents":[{"id":"short-slug","role":"job title","about":"1 or 2 sentences: what it does, what it delivers","category":"slug","station":"...","hat":"...","weight":1|2|3,"mcp":["the MCP servers it needs, by the name in mcp__<server>__..., or none"],"skills":[{"name":"...","description":"when to use it","how":["4 to 7 precise steps or rules, specific to this project"]}]}],"roadmap":[{"title":"...","goal":"what the client can see at the end","steps":[{"t":"..."}]}]}`)
 		w("stations: %s. Pick the machine that fits the job.", strings.Join(stations[1:], ", "))
 		w("hats: %s. All different.", strings.Join(hats[1:], ", "))
 		var taken, tools []string
@@ -68,6 +68,7 @@ func (l *Live) brief(m Inbox) string {
 		if len(tools) > 0 {
 			w("The client chose these tools, use them in the skills: %s.", strings.Join(tools, ", "))
 		}
+		w("mcp: only the servers this agent really calls, or [\"none\"]: it then loads just these and the basic tools, where every extra server costs thousands of tokens on each of its calls. Leave it out when unsure: \"%s trim\" learns it from its first runs.", donutCmd())
 		w("weight: 1 simple or repetitive work, 2 normal, 3 judgment that decides the quality of the project. The app turns it into a model according to the usage the client chose.")
 		w("Skills: 1 to 3 per agent. The \"how\" is real know-how, the kind a senior would write, not generalities.")
 		w("Roadmap: 3 to 6 phases, the first one short with something to see. %s", voice)
@@ -117,6 +118,9 @@ func (l *Live) brief(m Inbox) string {
 	case "skill.new":
 		w("The client adds the skill %q to %s: %q", m.Data["name"], m.To, m.Text)
 		w("Give it to the workshop: write a one-page document in %v (%s).", m.Data["file"], p.Folder)
+	case "relay":
+		w("The agent %s handed task %v over to save tokens: its context had grown heavy. Its note: %q", m.To, m.Data["task"], m.Text)
+		w("Relaunch it now, fresh, on the same task (start prints the note to the new agent): %v", m.Data["launch"])
 	case "stuck":
 		w("The agent %s has shown no activity for 12 minutes. Check on it. If it is lost, launch its task again, or tell the client why it is waiting.", m.To)
 	case "pause":
@@ -135,6 +139,7 @@ func directing(d, lang string) string {
 		"How to direct. Commands start with " + q + d + q + " and run from the project folder:",
 		"- Phase: " + q + `phase 1 --focus "the main thing right now"` + q + ". When it ends: " + q + "phase 1 --done" + q + ".",
 		"- Task: " + q + `task <agent> "title" --detail "what to deliver" --accept "when it counts as done" [--after T3] [--read path]` + q + ". It prints the Agent call to make. The prompt is just the task number: the agent finds the rest by itself.",
+		"- Tokens: each agent loads only its own tools. Once agents have worked, run " + q + d + " trim" + q + " (it learns what each one used). An agent blocked with \"missing tool: X\": " + q + d + " tools <agent> --mcp X,Y" + q + ", then launch it again. An agent that hands over (relay) is relaunched fresh with the same call: never resume a heavy agent.",
 		"- Always give the Agent call the description the task command prints (first name · job): it is the name the client sees in Claude's list of agents while that agent works.",
 		"- When the task command says to launch an agent as its own session, the client turned that on in the app: that setting is their request to see each agent as a session of its own. Do it, and archive each one once its work is checked.",
 		"- Independent tasks run in parallel. Two agents never edit the same files or drive the same app at once.",

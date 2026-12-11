@@ -92,6 +92,7 @@ type Live struct {
 	waiting  int
 	lastWait time.Time
 	rev      int64
+	heavy    bool // the director was told its conversation got heavy
 }
 
 type Registry struct {
