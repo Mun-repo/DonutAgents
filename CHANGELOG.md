@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.12
+
+- Fix: 0.1.10 and 0.1.11 set Claude Code's auto-compaction at 160k tokens. A director's conversation could weigh more than that right after compacting, and then compacted again and again. Donut Agents no longer sets a compaction size, and removes the one it set. The summary and the project's state given back after a compaction stay.
+
 ## 0.1.11
 
 - A project opened with this version gets the settings that keep the director light right away, without waiting for its agents to change.

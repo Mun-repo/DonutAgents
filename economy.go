@@ -22,13 +22,13 @@ import (
 
 const (
 	agentHeavy    = 90_000  // tokens re-read on each call before an agent hands over
-	compactAt     = 160_000 // the director's conversation is compacted by Claude Code at this size
+	oldCompactAt  = 160_000 // set by 0.1.10 and 0.1.11: too low, a compacted conversation restarted above it and compacted again forever
 	directorHeavy = 200_000 // past this, compaction did not happen: the director suggests a fresh conversation
 )
 
-// writeSettings makes Claude Code keep the director light by itself, in the project's local settings
-// (the user's own file, never shared): its conversation is compacted at compactAt tokens, the summary
-// keeps what matters, and right after, the project's state is read again from Donut Agents.
+// writeSettings, in the project's local settings (the user's own file, never shared): when Claude Code
+// compacts the director's conversation, the summary keeps only what matters, and right after, the
+// project's state is read again from Donut Agents.
 // Whatever else the file holds is kept. A file that cannot be read is left alone.
 func (l *Live) writeSettings() {
 	path := filepath.Join(l.P.Folder, ".claude", "settings.local.json")
@@ -37,8 +37,11 @@ func (l *Live) writeSettings() {
 		return
 	}
 	changed := false
-	if _, ok := cfg["autoCompactWindow"]; !ok {
-		cfg["autoCompactWindow"], changed = compactAt, true
+	// No compaction window is set: a whole conversation (instructions, tools, the project's state) can
+	// weigh more than any low window, and then it compacts again and again. Remove the one older versions set.
+	if v, ok := cfg["autoCompactWindow"].(float64); ok && int(v) == oldCompactAt {
+		delete(cfg, "autoCompactWindow")
+		changed = true
 	}
 	hooks, _ := cfg["hooks"].(map[string]any)
 	if hooks == nil {
